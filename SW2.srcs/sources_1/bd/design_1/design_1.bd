@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0xF6525970DFC8A63E",
+      "boundary_crc": "0xF1D74286EC6B96F6",
       "device": "xczu3eg-sfvc784-2-e",
       "gen_directory": "../../../../SW2.gen/sources_1/bd/design_1",
       "name": "design_1",
@@ -19,7 +19,8 @@
       "angle_encoder_1": "",
       "EnemyController_0": "",
       "TickGenerator_0": "",
-      "GameController_0": ""
+      "GameController_0": "",
+      "c_counter_binary_0": ""
     },
     "interface_ports": {
       "clk_100mhz": {
@@ -85,6 +86,24 @@
         "direction": "O",
         "left": "2",
         "right": "0"
+      },
+      "PL_USER_LED1": {
+        "type": "data",
+        "direction": "O",
+        "left": "2",
+        "right": "0",
+        "parameters": {
+          "LAYERED_METADATA": {
+            "value": [
+              "xilinx.com:interface:datatypes:1.0 {",
+              "DATA {datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value data} bitwidth {attribs {resolve_type generated dependency bitwidth format long minimum",
+              "{} maximum {}} value 3} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} integer {signed {attribs {resolve_type immediate dependency {} format bool",
+              "minimum {} maximum {}} value false}}}} DATA_WIDTH 3",
+              "}"
+            ],
+            "value_src": "ip_prop"
+          }
+        }
       }
     },
     "components": {
@@ -530,6 +549,22 @@
             "right": "0"
           }
         }
+      },
+      "c_counter_binary_0": {
+        "vlnv": "xilinx.com:ip:c_counter_binary:12.0",
+        "ip_revision": "21",
+        "xci_name": "design_1_c_counter_binary_0_0",
+        "xci_path": "ip\\design_1_c_counter_binary_0_0\\design_1_c_counter_binary_0_0.xci",
+        "inst_hier_path": "c_counter_binary_0",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "CE": {
+            "value": "true"
+          },
+          "Output_Width": {
+            "value": "3"
+          }
+        }
       }
     },
     "interface_nets": {
@@ -661,7 +696,8 @@
       "TickGenerator_0_FrameTick": {
         "ports": [
           "TickGenerator_0/FrameTick",
-          "EnemyController_0/Clk"
+          "EnemyController_0/Clk",
+          "c_counter_binary_0/CE"
         ]
       },
       "VideoTiming_0_DE": {
@@ -701,6 +737,12 @@
           "ImgGen_0/ANG"
         ]
       },
+      "c_counter_binary_0_Q": {
+        "ports": [
+          "c_counter_binary_0/Q",
+          "PL_USER_LED1"
+        ]
+      },
       "clk_wiz_0_clk25": {
         "ports": [
           "clk_wiz_0/clk25",
@@ -709,8 +751,9 @@
           "VideoTiming_0/pixClk",
           "angle_encoder_1/CLK",
           "TickGenerator_0/Clk",
+          "ImgGen_0/Clk",
           "GameController_0/Clk",
-          "ImgGen_0/Clk"
+          "c_counter_binary_0/CLK"
         ]
       },
       "clk_wiz_0_clk125": {

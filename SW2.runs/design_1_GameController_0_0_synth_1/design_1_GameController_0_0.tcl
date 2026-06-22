@@ -57,7 +57,11 @@ if {$::dispatch::connected} {
 
 OPTRACE "design_1_GameController_0_0_synth_1" START { ROLLUP_AUTO }
 set_param general.maxThreads 6
+set_param chipscope.maxJobs 3
 set_param general.usePosixSpawnForFork 1
+set_param xicom.use_bs_reader 1
+set_msg_config  -id {Synth 8-7080}  -suppress 
+set_msg_config  -id {IP_Flow 19-3685}  -suppress 
 set_param project.vivado.isBlockSynthRun true
 OPTRACE "Creating in-memory project" START { }
 set_param ips.modRefOverrideMrefDirPath c:/Users/lab/Documents/GitHub/SW2/SW2.gen/sources_1/bd/mref
@@ -84,7 +88,7 @@ set_property ip_cache_permissions {read write} [current_project]
 OPTRACE "Creating in-memory project" END { }
 OPTRACE "Adding files" START { }
 read_vhdl -library xil_defaultlib C:/Users/lab/Documents/GitHub/SW2/SW2.srcs/sources_1/new/GameController.vhd
-read_ip -quiet c:/Users/lab/Documents/GitHub/SW2/SW2.srcs/sources_1/bd/design_1/ip/design_1_GameController_0_0/design_1_GameController_0_0.xci
+read_ip -quiet C:/Users/lab/Documents/GitHub/SW2/SW2.srcs/sources_1/bd/design_1/ip/design_1_GameController_0_0/design_1_GameController_0_0.xci
 
 OPTRACE "Adding files" END { }
 # Mark all dcp files as not used in implementation to prevent them from being

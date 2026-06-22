@@ -21,7 +21,7 @@ begin
     process(Clk, RstN)
     begin
         -- 1. Resetowanie stanu gry (np. po przegranej lub uruchomieniu)
-        if RstN = '0' then
+        if RstN = '1' then
             health_reg <= MAX_HEALTH;
             
         -- 2. Logika synchroniczna z zegarem

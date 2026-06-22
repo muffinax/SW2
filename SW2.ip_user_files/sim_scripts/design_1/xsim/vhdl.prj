@@ -1,0 +1,8 @@
+vhdl xil_defaultlib  \
+"../../../bd/design_1/ipshared/ee0a/HDMI_TX_wrap.vhd" \
+"../../../bd/design_1/ip/design_1_HDMI_TX_0_0/sim/design_1_HDMI_TX_0_0.vhd" \
+"../../../bd/design_1/ipshared/2266/RotaryEnc_wrap.vhd" \
+"../../../bd/design_1/ip/design_1_RotaryEnc_0_0/sim/design_1_RotaryEnc_0_0.vhd" \
+
+# Do not sort compile order
+nosort

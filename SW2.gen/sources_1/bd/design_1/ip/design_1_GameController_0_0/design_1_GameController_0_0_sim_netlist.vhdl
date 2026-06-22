@@ -2,8 +2,8 @@
 -- Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
--- Date        : Tue Jun  9 13:54:41 2026
--- Host        : Lab016-04 running 64-bit major release  (build 9200)
+-- Date        : Mon Jun 22 14:27:17 2026
+-- Host        : Lab016-02 running 64-bit major release  (build 9200)
 -- Command     : write_vhdl -force -mode funcsim
 --               c:/Users/lab/Documents/GitHub/SW2/SW2.gen/sources_1/bd/design_1/ip/design_1_GameController_0_0/design_1_GameController_0_0_sim_netlist.vhdl
 -- Design      : design_1_GameController_0_0
@@ -31,7 +31,6 @@ architecture STRUCTURE of design_1_GameController_0_0_GameController is
   signal \health_reg[0]_i_1_n_0\ : STD_LOGIC;
   signal \health_reg[1]_i_1_n_0\ : STD_LOGIC;
   signal \health_reg[2]_i_1_n_0\ : STD_LOGIC;
-  signal \health_reg[2]_i_2_n_0\ : STD_LOGIC;
   attribute SOFT_HLUTNM : string;
   attribute SOFT_HLUTNM of \health_reg[0]_i_1\ : label is "soft_lutpair0";
   attribute SOFT_HLUTNM of \health_reg[1]_i_1\ : label is "soft_lutpair0";
@@ -67,20 +66,12 @@ begin
       I2 => \^q\(1),
       O => \health_reg[2]_i_1_n_0\
     );
-\health_reg[2]_i_2\: unisim.vcomponents.LUT1
-    generic map(
-      INIT => X"1"
-    )
-        port map (
-      I0 => RstN,
-      O => \health_reg[2]_i_2_n_0\
-    );
 \health_reg_reg[0]\: unisim.vcomponents.FDPE
      port map (
       C => Clk,
       CE => hit,
       D => \health_reg[0]_i_1_n_0\,
-      PRE => \health_reg[2]_i_2_n_0\,
+      PRE => RstN,
       Q => \^q\(0)
     );
 \health_reg_reg[1]\: unisim.vcomponents.FDPE
@@ -88,14 +79,14 @@ begin
       C => Clk,
       CE => hit,
       D => \health_reg[1]_i_1_n_0\,
-      PRE => \health_reg[2]_i_2_n_0\,
+      PRE => RstN,
       Q => \^q\(1)
     );
 \health_reg_reg[2]\: unisim.vcomponents.FDCE
      port map (
       C => Clk,
       CE => hit,
-      CLR => \health_reg[2]_i_2_n_0\,
+      CLR => RstN,
       D => \health_reg[2]_i_1_n_0\,
       Q => \^q\(2)
     );

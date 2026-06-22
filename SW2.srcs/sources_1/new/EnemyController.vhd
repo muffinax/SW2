@@ -25,14 +25,14 @@ architecture Behavioral of EnemyController is
     constant STARTING_R   : integer := 120; -- Promień początkowy (poza środkiem ekranu)
     constant MIN_R        : integer := 20;  -- Minimalny promień (położenie gracza)
     constant SPEED        : integer := 2;   -- O ile pikseli maleje promień co klatkę
-
+    
 begin
 
     process(Clk, RstN)
         variable rand_angle : integer range 0 to 23;
         variable feedback : std_logic;
     begin
-        if RstN = '1'
+        if RstN = '0'
          then
             lfsr <= x"ACE1";
             for i in 0 to 23 loop
@@ -79,6 +79,7 @@ begin
                 
             end if;
         end if;
+            enemies(2).is_active <= '1';
     end process;
     EnemiesOut <= SerializeEnemies(enemies);
     HIT <= hited;

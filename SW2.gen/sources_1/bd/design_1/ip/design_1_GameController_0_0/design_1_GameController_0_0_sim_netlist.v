@@ -2,8 +2,8 @@
 // Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
-// Date        : Tue Jun  9 13:54:41 2026
-// Host        : Lab016-04 running 64-bit major release  (build 9200)
+// Date        : Mon Jun 22 14:27:17 2026
+// Host        : Lab016-02 running 64-bit major release  (build 9200)
 // Command     : write_verilog -force -mode funcsim
 //               c:/Users/lab/Documents/GitHub/SW2/SW2.gen/sources_1/bd/design_1/ip/design_1_GameController_0_0/design_1_GameController_0_0_sim_netlist.v
 // Design      : design_1_GameController_0_0
@@ -55,7 +55,6 @@ module design_1_GameController_0_0_GameController
   wire \health_reg[0]_i_1_n_0 ;
   wire \health_reg[1]_i_1_n_0 ;
   wire \health_reg[2]_i_1_n_0 ;
-  wire \health_reg[2]_i_2_n_0 ;
   wire hit;
 
   (* SOFT_HLUTNM = "soft_lutpair0" *) 
@@ -81,27 +80,22 @@ module design_1_GameController_0_0_GameController
         .I1(Q[0]),
         .I2(Q[1]),
         .O(\health_reg[2]_i_1_n_0 ));
-  LUT1 #(
-    .INIT(2'h1)) 
-    \health_reg[2]_i_2 
-       (.I0(RstN),
-        .O(\health_reg[2]_i_2_n_0 ));
   FDPE \health_reg_reg[0] 
        (.C(Clk),
         .CE(hit),
         .D(\health_reg[0]_i_1_n_0 ),
-        .PRE(\health_reg[2]_i_2_n_0 ),
+        .PRE(RstN),
         .Q(Q[0]));
   FDPE \health_reg_reg[1] 
        (.C(Clk),
         .CE(hit),
         .D(\health_reg[1]_i_1_n_0 ),
-        .PRE(\health_reg[2]_i_2_n_0 ),
+        .PRE(RstN),
         .Q(Q[1]));
   FDCE \health_reg_reg[2] 
        (.C(Clk),
         .CE(hit),
-        .CLR(\health_reg[2]_i_2_n_0 ),
+        .CLR(RstN),
         .D(\health_reg[2]_i_1_n_0 ),
         .Q(Q[2]));
 endmodule

@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
-<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Tue Jun  9 13:53:41 2026" VIVADOVERSION="2025.1">
+<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Mon Jun 22 15:00:53 2026" VIVADOVERSION="2025.1">
 
   <SYSTEMINFO ARCH="zynquplus" BOARD="realdigital.org:aup-zu3-8gb:part0:1.0" DEVICE="xczu3eg" NAME="design_1" PACKAGE="sfvc784" SPEEDGRADE="-2"/>
 
@@ -47,6 +47,11 @@
     <PORT DIR="O" LEFT="2" NAME="PL_USER_LED" RIGHT="0" SIGIS="undef" SIGNAME="GameController_0_Health">
       <CONNECTIONS>
         <CONNECTION INSTANCE="GameController_0" PORT="Health"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="O" LEFT="2" NAME="PL_USER_LED1" RIGHT="0" SIGIS="data" SIGNAME="c_counter_binary_0_Q">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="c_counter_binary_0" PORT="Q"/>
       </CONNECTIONS>
     </PORT>
     <PORT DIR="I" NAME="PL_USER_PB0" SIGIS="undef" SIGNAME="External_Ports_PL_USER_PB0">
@@ -356,6 +361,7 @@
         <PORT DIR="O" NAME="FrameTick" SIGIS="undef" SIGNAME="TickGenerator_0_FrameTick">
           <CONNECTIONS>
             <CONNECTION INSTANCE="EnemyController_0" PORT="Clk"/>
+            <CONNECTION INSTANCE="c_counter_binary_0" PORT="CE"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="I" NAME="RstN" POLARITY="ACTIVE_LOW" SIGIS="rst" SIGNAME="External_Ports_PL_USER_PB0">
@@ -442,6 +448,77 @@
         <PORT DIR="I" NAME="RST" POLARITY="ACTIVE_LOW" SIGIS="rst" SIGNAME="External_Ports_PL_USER_PB0">
           <CONNECTIONS>
             <CONNECTION INSTANCE="External_Ports" PORT="PL_USER_PB0"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES/>
+    </MODULE>
+    <MODULE COREREVISION="21" FULLNAME="/c_counter_binary_0" HWVERSION="12.0" INSTANCE="c_counter_binary_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="c_counter_binary" VLNV="xilinx.com:ip:c_counter_binary:12.0">
+      <DOCUMENTS>
+        <DOCUMENT SOURCE="http://www.xilinx.com/cgi-bin/docs/ipdoc?c=c_counter_binary;v=v12_0;d=pg121-c-counter-binary.pdf"/>
+      </DOCUMENTS>
+      <PARAMETERS>
+        <PARAMETER NAME="C_AINIT_VAL" VALUE="0"/>
+        <PARAMETER NAME="C_CE_OVERRIDES_SYNC" VALUE="0"/>
+        <PARAMETER NAME="C_COUNT_BY" VALUE="1"/>
+        <PARAMETER NAME="C_COUNT_MODE" VALUE="0"/>
+        <PARAMETER NAME="C_COUNT_TO" VALUE="1"/>
+        <PARAMETER NAME="C_FB_LATENCY" VALUE="0"/>
+        <PARAMETER NAME="C_HAS_CE" VALUE="1"/>
+        <PARAMETER NAME="C_HAS_LOAD" VALUE="0"/>
+        <PARAMETER NAME="C_HAS_SCLR" VALUE="0"/>
+        <PARAMETER NAME="C_HAS_SINIT" VALUE="0"/>
+        <PARAMETER NAME="C_HAS_SSET" VALUE="0"/>
+        <PARAMETER NAME="C_HAS_THRESH0" VALUE="0"/>
+        <PARAMETER NAME="C_IMPLEMENTATION" VALUE="0"/>
+        <PARAMETER NAME="C_LATENCY" VALUE="1"/>
+        <PARAMETER NAME="C_LOAD_LOW" VALUE="0"/>
+        <PARAMETER NAME="C_RESTRICT_COUNT" VALUE="0"/>
+        <PARAMETER NAME="C_SCLR_OVERRIDES_SSET" VALUE="1"/>
+        <PARAMETER NAME="C_SINIT_VAL" VALUE="0"/>
+        <PARAMETER NAME="C_THRESH0_VALUE" VALUE="1"/>
+        <PARAMETER NAME="C_VERBOSITY" VALUE="0"/>
+        <PARAMETER NAME="C_WIDTH" VALUE="3"/>
+        <PARAMETER NAME="C_XDEVICEFAMILY" VALUE="zynquplus"/>
+        <PARAMETER NAME="AINIT_Value" VALUE="0"/>
+        <PARAMETER NAME="CE" VALUE="true"/>
+        <PARAMETER NAME="Component_Name" VALUE="design_1_c_counter_binary_0_0"/>
+        <PARAMETER NAME="Count_Mode" VALUE="UP"/>
+        <PARAMETER NAME="Fb_Latency" VALUE="0"/>
+        <PARAMETER NAME="Fb_Latency_Configuration" VALUE="Manual"/>
+        <PARAMETER NAME="Final_Count_Value" VALUE="1"/>
+        <PARAMETER NAME="Implementation" VALUE="Fabric"/>
+        <PARAMETER NAME="Increment_Value" VALUE="1"/>
+        <PARAMETER NAME="Latency" VALUE="1"/>
+        <PARAMETER NAME="Latency_Configuration" VALUE="Manual"/>
+        <PARAMETER NAME="Load" VALUE="false"/>
+        <PARAMETER NAME="Load_Sense" VALUE="Active_High"/>
+        <PARAMETER NAME="Output_Width" VALUE="3"/>
+        <PARAMETER NAME="Restrict_Count" VALUE="false"/>
+        <PARAMETER NAME="SCLR" VALUE="false"/>
+        <PARAMETER NAME="SINIT" VALUE="false"/>
+        <PARAMETER NAME="SINIT_Value" VALUE="0"/>
+        <PARAMETER NAME="SSET" VALUE="false"/>
+        <PARAMETER NAME="SyncCtrlPriority" VALUE="Reset_Overrides_Set"/>
+        <PARAMETER NAME="Sync_CE_Priority" VALUE="Sync_Overrides_CE"/>
+        <PARAMETER NAME="Sync_Threshold_Output" VALUE="false"/>
+        <PARAMETER NAME="Threshold_Value" VALUE="1"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT DIR="I" NAME="CE" POLARITY="ACTIVE_HIGH" SIGIS="ce" SIGNAME="TickGenerator_0_FrameTick">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="TickGenerator_0" PORT="FrameTick"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT CLKFREQUENCY="25000000" DIR="I" NAME="CLK" SIGIS="clk" SIGNAME="clk_wiz_0_clk25">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="clk_wiz_0" PORT="clk25"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="2" NAME="Q" RIGHT="0" SIGIS="data" SIGNAME="c_counter_binary_0_Q">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="PL_USER_LED1"/>
           </CONNECTIONS>
         </PORT>
       </PORTS>
@@ -1034,8 +1111,9 @@
             <CONNECTION INSTANCE="VideoTiming_0" PORT="pixClk"/>
             <CONNECTION INSTANCE="angle_encoder_1" PORT="CLK"/>
             <CONNECTION INSTANCE="TickGenerator_0" PORT="Clk"/>
-            <CONNECTION INSTANCE="GameController_0" PORT="Clk"/>
             <CONNECTION INSTANCE="ImgGen_0" PORT="Clk"/>
+            <CONNECTION INSTANCE="GameController_0" PORT="Clk"/>
+            <CONNECTION INSTANCE="c_counter_binary_0" PORT="CLK"/>
           </CONNECTIONS>
         </PORT>
         <PORT CLKFREQUENCY="125000000" DIR="O" NAME="clk125" SIGIS="clk" SIGNAME="clk_wiz_0_clk125">

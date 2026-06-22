@@ -2,15 +2,15 @@
 //Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
-//Date        : Tue Jun  9 13:53:40 2026
-//Host        : Lab016-04 running 64-bit major release  (build 9200)
+//Date        : Mon Jun 22 15:00:53 2026
+//Host        : Lab016-02 running 64-bit major release  (build 9200)
 //Command     : generate_target design_1.bd
 //Design      : design_1
 //Purpose     : IP block netlist
 //--------------------------------------------------------------------------------
 `timescale 1 ps / 1 ps
 
-(* CORE_GENERATION_INFO = "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=9,numReposBlks=9,numNonXlnxBlks=2,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=6,numPkgbdBlks=0,bdsource=USER,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "design_1.hwdef" *) 
+(* CORE_GENERATION_INFO = "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=10,numReposBlks=10,numNonXlnxBlks=2,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=6,numPkgbdBlks=0,bdsource=USER,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "design_1.hwdef" *) 
 module design_1
    (HDMI_CK_N,
     HDMI_CK_P,
@@ -21,6 +21,7 @@ module design_1
     HDMI_D2_N,
     HDMI_D2_P,
     PL_USER_LED,
+    PL_USER_LED1,
     PL_USER_PB0,
     ROT_A,
     ROT_B,
@@ -35,6 +36,7 @@ module design_1
   output HDMI_D2_N;
   output HDMI_D2_P;
   output [2:0]PL_USER_LED;
+  (* X_INTERFACE_INFO = "xilinx.com:signal:data:1.0 DATA.PL_USER_LED1 DATA" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME DATA.PL_USER_LED1, LAYERED_METADATA xilinx.com:interface:datatypes:1.0 {DATA {datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value data} bitwidth {attribs {resolve_type generated dependency bitwidth format long minimum {} maximum {}} value 3} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} integer {signed {attribs {resolve_type immediate dependency {} format bool minimum {} maximum {}} value false}}}} DATA_WIDTH 3}" *) output [2:0]PL_USER_LED1;
   input PL_USER_PB0;
   input ROT_A;
   input ROT_B;
@@ -55,6 +57,7 @@ module design_1
   wire [7:0]ImgGen_0_G;
   wire [7:0]ImgGen_0_R;
   wire [2:0]PL_USER_LED;
+  wire [2:0]PL_USER_LED1;
   wire PL_USER_PB0;
   wire ROT_A;
   wire ROT_B;
@@ -136,6 +139,10 @@ module design_1
         .ROT_L(RotaryEnc_0_RotR),
         .ROT_R(RotaryEnc_0_RotL),
         .RST(PL_USER_PB0));
+  design_1_c_counter_binary_0_0 c_counter_binary_0
+       (.CE(TickGenerator_0_FrameTick),
+        .CLK(clk_wiz_0_clk25),
+        .Q(PL_USER_LED1));
   design_1_clk_wiz_0_0 clk_wiz_0
        (.clk125(clk_wiz_0_clk125),
         .clk25(clk_wiz_0_clk25),

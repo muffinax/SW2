@@ -1,0 +1,8 @@
+# compile vhdl design source files
+vhdl xil_defaultlib  \
+"../../../../SW2.srcs/sources_1/new/GameMathPkg.vhd" \
+"../../../../SW2.srcs/sources_1/new/EnemyController.vhd" \
+"../../../../SW2.srcs/sim_1/new/EnemyController_tb.vhd" \
+
+# Do not sort compile order
+nosort

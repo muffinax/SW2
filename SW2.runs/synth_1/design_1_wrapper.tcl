@@ -60,6 +60,8 @@ set_param general.maxThreads 6
 set_param chipscope.maxJobs 3
 set_param general.usePosixSpawnForFork 1
 set_param xicom.use_bs_reader 1
+set_msg_config  -id {Synth 8-7080}  -suppress 
+set_msg_config  -id {IP_Flow 19-3685}  -suppress 
 OPTRACE "Creating in-memory project" START { }
 create_project -in_memory -part xczu3eg-sfvc784-2-e
 
@@ -88,6 +90,7 @@ add_files C:/Users/lab/Documents/GitHub/SW2/SW2.srcs/sources_1/bd/design_1/desig
 set_property used_in_implementation false [get_files -all c:/Users/lab/Documents/GitHub/SW2/SW2.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_0/design_1_clk_wiz_0_0_board.xdc]
 set_property used_in_implementation false [get_files -all c:/Users/lab/Documents/GitHub/SW2/SW2.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_0/design_1_clk_wiz_0_0.xdc]
 set_property used_in_implementation false [get_files -all c:/Users/lab/Documents/GitHub/SW2/SW2.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_0/design_1_clk_wiz_0_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all c:/Users/lab/Documents/GitHub/SW2/SW2.gen/sources_1/bd/design_1/ip/design_1_c_counter_binary_0_0/design_1_c_counter_binary_0_0_ooc.xdc]
 set_property used_in_implementation false [get_files -all c:/Users/lab/Documents/GitHub/SW2/SW2.gen/sources_1/bd/design_1/design_1_ooc.xdc]
 
 OPTRACE "Adding files" END { }
